@@ -1,0 +1,3 @@
+URL,group,TLD,y_true,score,pred,top_reasons
+https://eildonrealestate.com/,eildonrealestate.com,com,1,0.0020945045282139137,0,URLSimilarityIndex=100.0 (-8.30); NoOfSubDomain=0.0 (+1.43); NoOfExternalRef=0.0 (+1.42); LineOfCode=153.0 (+0.80)
+https://eildonrealestate.com,eildonrealestate.com,com,1,0.002155893043406903,0,URLSimilarityIndex=100.0 (-8.28); NoOfSubDomain=0.0 (+1.44); NoOfExternalRef=0.0 (+1.42); LineOfCode=153.0 (+0.77)

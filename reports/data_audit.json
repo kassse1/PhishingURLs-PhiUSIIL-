@@ -1,0 +1,426 @@
+{
+  "clean_info": {
+    "rows_raw": 235795,
+    "numeric_nans": 0,
+    "url_label_conflicts": 0,
+    "duplicate_urls_removed": 425,
+    "n_groups": 174118,
+    "rows_clean": 235370,
+    "class_counts": {
+      "0": 134850,
+      "1": 100520
+    }
+  },
+  "legit_all_https_www": 1.0,
+  "phish_https_www": 0.024323517707918824,
+  "class_share_phishing": 0.4270722691931852,
+  "missing_per_column_nonzero": {},
+  "has_path_share": {
+    "phishing": 0.2836549940310386,
+    "legitimate": 0.0
+  },
+  "filename_number_auc": 0.5975698672388348,
+  "filename_prefix_phishing_rate": {
+    "N.txt": {
+      "mean": 0.2905,
+      "size": 190061
+    },
+    "mwN.txt": {
+      "mean": 1.0,
+      "size": 35000
+    },
+    "ophN.txt": {
+      "mean": 1.0,
+      "size": 8478
+    },
+    "mwNjanN.txt": {
+      "mean": 1.0,
+      "size": 686
+    },
+    "mwNjN.txt": {
+      "mean": 1.0,
+      "size": 600
+    },
+    "opN.txt": {
+      "mean": 1.0,
+      "size": 589
+    }
+  },
+  "groups_total": 174118,
+  "rows_in_multi_row_groups": 67313,
+  "groups_with_mixed_labels": 149,
+  "largest_groups": {
+    "web.app": 5718,
+    "firebaseapp.com": 5546,
+    "repl.co": 3746,
+    "weeblysite.com": 3079,
+    "ipfs.io": 1552,
+    "workers.dev": 1423,
+    "square.site": 1187,
+    "dweb.link": 959,
+    "xsph.ru": 928,
+    "pantheonsite.io": 891
+  },
+  "single_feature_auc": [
+    {
+      "feature": "URLSimilarityIndex",
+      "auc_alone": 0.9961,
+      "mean_phishing": 49.6515,
+      "mean_legit": 100.0,
+      "n_unique": 36350
+    },
+    {
+      "feature": "LineOfCode",
+      "auc_alone": 0.9903,
+      "mean_phishing": 65.6063,
+      "mean_legit": 1947.4917,
+      "n_unique": 10738
+    },
+    {
+      "feature": "NoOfExternalRef",
+      "auc_alone": 0.988,
+      "mean_phishing": 1.127,
+      "mean_legit": 85.2946,
+      "n_unique": 1191
+    },
+    {
+      "feature": "NoOfImage",
+      "auc_alone": 0.9797,
+      "mean_phishing": 0.8642,
+      "mean_legit": 44.9466,
+      "n_unique": 992
+    },
+    {
+      "feature": "NoOfSelfRef",
+      "auc_alone": 0.9725,
+      "mean_phishing": 0.4962,
+      "mean_legit": 113.4102,
+      "n_unique": 1374
+    },
+    {
+      "feature": "NoOfJS",
+      "auc_alone": 0.9709,
+      "mean_phishing": 0.888,
+      "mean_legit": 17.7325,
+      "n_unique": 253
+    },
+    {
+      "feature": "NoOfCSS",
+      "auc_alone": 0.9577,
+      "mean_phishing": 0.4384,
+      "mean_legit": 10.7448,
+      "n_unique": 209
+    },
+    {
+      "feature": "HasSocialNet",
+      "auc_alone": 0.8947,
+      "mean_phishing": 0.0051,
+      "mean_legit": 0.7946,
+      "n_unique": 2
+    },
+    {
+      "feature": "HasCopyrightInfo",
+      "auc_alone": 0.8755,
+      "mean_phishing": 0.0572,
+      "mean_legit": 0.8082,
+      "n_unique": 2
+    },
+    {
+      "feature": "HasDescription",
+      "auc_alone": 0.8463,
+      "mean_phishing": 0.0441,
+      "mean_legit": 0.7366,
+      "n_unique": 2
+    },
+    {
+      "feature": "NoOfOtherSpecialCharsInURL",
+      "auc_alone": 0.8232,
+      "mean_phishing": 3.7998,
+      "mean_legit": 1.2448,
+      "n_unique": 74
+    },
+    {
+      "feature": "LargestLineLength",
+      "auc_alone": 0.8169,
+      "mean_phishing": 19711.9156,
+      "mean_legit": 7375.9196,
+      "n_unique": 26178
+    },
+    {
+      "feature": "SpacialCharRatioInURL",
+      "auc_alone": 0.8071,
+      "mean_phishing": 0.0832,
+      "mean_legit": 0.0484,
+      "n_unique": 240
+    },
+    {
+      "feature": "DomainTitleMatchScore",
+      "auc_alone": 0.792,
+      "mean_phishing": 16.6015,
+      "mean_legit": 75.2709,
+      "n_unique": 152
+    },
+    {
+      "feature": "HasSubmitButton",
+      "auc_alone": 0.7882,
+      "mean_phishing": 0.0844,
+      "mean_legit": 0.6609,
+      "n_unique": 2
+    },
+    {
+      "feature": "URLTitleMatchScore",
+      "auc_alone": 0.7705,
+      "mean_phishing": 21.2432,
+      "mean_legit": 75.2709,
+      "n_unique": 497
+    },
+    {
+      "feature": "IsResponsive",
+      "auc_alone": 0.7687,
+      "mean_phishing": 0.317,
+      "mean_legit": 0.8544,
+      "n_unique": 2
+    },
+    {
+      "feature": "URLCharProb",
+      "auc_alone": 0.7676,
+      "mean_phishing": 0.05,
+      "mean_legit": 0.0601,
+      "n_unique": 227293
+    },
+    {
+      "feature": "NoOfiFrame",
+      "auc_alone": 0.7546,
+      "mean_phishing": 0.0846,
+      "mean_legit": 2.7145,
+      "n_unique": 119
+    },
+    {
+      "feature": "IsHTTPS",
+      "auc_alone": 0.7544,
+      "mean_phishing": 0.4912,
+      "mean_legit": 1.0,
+      "n_unique": 2
+    },
+    {
+      "feature": "HasHiddenFields",
+      "auc_alone": 0.7489,
+      "mean_phishing": 0.093,
+      "mean_legit": 0.5908,
+      "n_unique": 2
+    },
+    {
+      "feature": "NoOfEmptyRef",
+      "auc_alone": 0.7455,
+      "mean_phishing": 0.1492,
+      "mean_legit": 4.0449,
+      "n_unique": 296
+    },
+    {
+      "feature": "CharContinuationRate",
+      "auc_alone": 0.7435,
+      "mean_phishing": 0.7288,
+      "mean_legit": 0.9332,
+      "n_unique": 898
+    },
+    {
+      "feature": "NoOfLettersInURL",
+      "auc_alone": 0.7416,
+      "mean_phishing": 28.0887,
+      "mean_legit": 12.9331,
+      "n_unique": 421
+    },
+    {
+      "feature": "HasFavicon",
+      "auc_alone": 0.7398,
+      "mean_phishing": 0.0874,
+      "mean_legit": 0.567,
+      "n_unique": 2
+    },
+    {
+      "feature": "URLLength",
+      "auc_alone": 0.7317,
+      "mean_phishing": 45.7028,
+      "mean_legit": 26.2286,
+      "n_unique": 482
+    },
+    {
+      "feature": "NoOfDegitsInURL",
+      "auc_alone": 0.7277,
+      "mean_phishing": 4.3242,
+      "mean_legit": 0.0506,
+      "n_unique": 182
+    },
+    {
+      "feature": "DegitRatioInURL",
+      "auc_alone": 0.7258,
+      "mean_phishing": 0.0639,
+      "mean_legit": 0.0021,
+      "n_unique": 575
+    },
+    {
+      "feature": "LetterRatioInURL",
+      "auc_alone": 0.7146,
+      "mean_phishing": 0.5681,
+      "mean_legit": 0.4767,
+      "n_unique": 709
+    },
+    {
+      "feature": "Robots",
+      "auc_alone": 0.6755,
+      "mean_phishing": 0.0658,
+      "mean_legit": 0.4167,
+      "n_unique": 2
+    },
+    {
+      "feature": "HasTitle",
+      "auc_alone": 0.6608,
+      "mean_phishing": 0.6772,
+      "mean_legit": 0.9988,
+      "n_unique": 2
+    },
+    {
+      "feature": "Pay",
+      "auc_alone": 0.6547,
+      "mean_phishing": 0.06,
+      "mean_legit": 0.3694,
+      "n_unique": 2
+    },
+    {
+      "feature": "DomainLength",
+      "auc_alone": 0.624,
+      "mean_phishing": 24.4442,
+      "mean_legit": 19.2286,
+      "n_unique": 101
+    },
+    {
+      "feature": "TLDLegitimateProb",
+      "auc_alone": 0.6088,
+      "mean_phishing": 0.2322,
+      "mean_legit": 0.2816,
+      "n_unique": 465
+    },
+    {
+      "feature": "Bank",
+      "auc_alone": 0.5636,
+      "mean_phishing": 0.0543,
+      "mean_legit": 0.1815,
+      "n_unique": 2
+    },
+    {
+      "feature": "NoOfPopup",
+      "auc_alone": 0.5452,
+      "mean_phishing": 0.0096,
+      "mean_legit": 0.3805,
+      "n_unique": 115
+    },
+    {
+      "feature": "HasPasswordField",
+      "auc_alone": 0.5426,
+      "mean_phishing": 0.0533,
+      "mean_legit": 0.1385,
+      "n_unique": 2
+    },
+    {
+      "feature": "HasExternalFormSubmit",
+      "auc_alone": 0.5347,
+      "mean_phishing": 0.0043,
+      "mean_legit": 0.0737,
+      "n_unique": 2
+    },
+    {
+      "feature": "NoOfQMarkInURL",
+      "auc_alone": 0.5305,
+      "mean_phishing": 0.0689,
+      "mean_legit": 0.0,
+      "n_unique": 5
+    },
+    {
+      "feature": "NoOfEqualsInURL",
+      "auc_alone": 0.5268,
+      "mean_phishing": 0.1459,
+      "mean_legit": 0.0,
+      "n_unique": 25
+    },
+    {
+      "feature": "TLDLength",
+      "auc_alone": 0.5261,
+      "mean_phishing": 2.8191,
+      "mean_legit": 2.7234,
+      "n_unique": 12
+    },
+    {
+      "feature": "NoOfURLRedirect",
+      "auc_alone": 0.5159,
+      "mean_phishing": 0.1517,
+      "mean_legit": 0.1198,
+      "n_unique": 2
+    },
+    {
+      "feature": "Crypto",
+      "auc_alone": 0.5153,
+      "mean_phishing": 0.006,
+      "mean_legit": 0.0365,
+      "n_unique": 2
+    },
+    {
+      "feature": "NoOfSelfRedirect",
+      "auc_alone": 0.5152,
+      "mean_phishing": 0.0576,
+      "mean_legit": 0.0271,
+      "n_unique": 2
+    },
+    {
+      "feature": "NoOfSubDomain",
+      "auc_alone": 0.5145,
+      "mean_phishing": 1.1694,
+      "mean_legit": 1.1617,
+      "n_unique": 10
+    },
+    {
+      "feature": "NoOfAmpersandInURL",
+      "auc_alone": 0.5044,
+      "mean_phishing": 0.0587,
+      "mean_legit": 0.0,
+      "n_unique": 31
+    },
+    {
+      "feature": "IsDomainIP",
+      "auc_alone": 0.5032,
+      "mean_phishing": 0.0063,
+      "mean_legit": 0.0,
+      "n_unique": 2
+    },
+    {
+      "feature": "ObfuscationRatio",
+      "auc_alone": 0.5024,
+      "mean_phishing": 0.0003,
+      "mean_legit": 0.0,
+      "n_unique": 146
+    },
+    {
+      "feature": "HasObfuscation",
+      "auc_alone": 0.5024,
+      "mean_phishing": 0.0048,
+      "mean_legit": 0.0,
+      "n_unique": 2
+    },
+    {
+      "feature": "NoOfObfuscatedChar",
+      "auc_alone": 0.5024,
+      "mean_phishing": 0.0583,
+      "mean_legit": 0.0,
+      "n_unique": 20
+    }
+  ],
+  "perfect_or_near_separators": [
+    "URLSimilarityIndex",
+    "LineOfCode"
+  ],
+  "deterministic_rules": {
+    "URLSimilarityIndex==100 among legit": 1.0,
+    "URLSimilarityIndex==100 among phishing": 0.007819339434938321,
+    "IsHTTPS==1 among legit": 1.0,
+    "IsHTTPS==1 among phishing": 0.49122562674094705
+  }
+}
