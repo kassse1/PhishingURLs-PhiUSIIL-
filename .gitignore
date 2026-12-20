@@ -5,3 +5,6 @@ __pycache__/
 data/raw/*
 !data/raw/.gitkeep
 data/processed/
+
+# A1 assignment data (course file, not redistributed)
+A1_cicids2017/*.csv.gz
