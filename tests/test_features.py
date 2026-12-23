@@ -47,3 +47,12 @@ def test_extract_frame_columns():
     X = extract_host_features(["https://a.com", "http://b.c.net/x"])
     assert list(X.columns) == HOST_FEATURE_NAMES + ["host_tld"]
     assert len(X) == 2
+
+
+def test_robust_set_has_no_url_format_artifacts():
+    # Only these URL-derived columns do not depend on scheme, "www." or path.
+    from phishguard import config as C
+    allowed = {"IsDomainIP", "TLDLegitimateProb", "TLDLength"}
+    for fs in ("robust", "robust_no_size"):
+        used = set(C.FEATURE_SETS[fs].columns) & set(C.URL_LEXICAL_FEATURES)
+        assert used == allowed

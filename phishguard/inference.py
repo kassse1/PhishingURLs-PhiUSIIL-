@@ -26,7 +26,7 @@ class Predictor:
         meta_path = self.models_dir / "metadata.json"
         if not meta_path.exists():
             raise FileNotFoundError(f"{meta_path} missing: run `python -m phishguard.train` first")
-        self.meta: dict = json.loads(meta_path.read_text())
+        self.meta: dict = json.loads(meta_path.read_text(encoding="utf-8"))
         self._models: dict = {}
 
     @property

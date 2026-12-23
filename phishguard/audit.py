@@ -83,8 +83,8 @@ def run_audit() -> dict:
     }
 
     C.REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    (C.REPORTS_DIR / "data_audit.json").write_text(json.dumps(rep, indent=2, default=str))
-    (C.REPORTS_DIR / "data_audit.md").write_text(render_markdown(rep, sfa))
+    (C.REPORTS_DIR / "data_audit.json").write_text(json.dumps(rep, indent=2, default=str), encoding="utf-8")
+    (C.REPORTS_DIR / "data_audit.md").write_text(render_markdown(rep, sfa), encoding="utf-8")
     return rep
 
 
@@ -139,4 +139,4 @@ def render_markdown(rep: dict, sfa: pd.DataFrame) -> str:
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     r = run_audit()
-    print((C.REPORTS_DIR / "data_audit.md").read_text())
+    print((C.REPORTS_DIR / "data_audit.md").read_text(encoding="utf-8"))

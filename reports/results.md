@@ -11,12 +11,12 @@ Threshold `thr (OOF)` is chosen on out-of-fold predictions of the train part onl
 | full/logreg                  |        1.0000 |         1.0000 |        1.0000 |      0.0409 |      0.9983 |   1.0000 | 0.0013 |   35 |    0 |       0.9998 |    0.0000 |
 | full/random_forest           |        1.0000 |         1.0000 |        1.0000 |      0.3528 |      1.0000 |   1.0000 | 0.0000 |    0 |    0 |       0.9999 |    0.0000 |
 | full/lightgbm                |        1.0000 |         1.0000 |        1.0000 |      0.4393 |      1.0000 |   0.9999 | 0.0000 |    0 |    2 |       0.9999 |    0.0000 |
-| robust/logreg                |        0.9999 |         0.9999 |        0.9999 |      0.2670 |      0.9926 |   0.9986 | 0.0056 |  150 |   29 |       0.9969 |    0.0032 |
-| robust/random_forest         |        1.0000 |         0.9999 |        0.9999 |      0.2064 |      0.9927 |   0.9992 | 0.0055 |  147 |   16 |       0.9934 |    0.0004 |
-| robust/lightgbm              |        1.0000 |         1.0000 |        1.0000 |      0.0107 |      0.9936 |   0.9997 | 0.0048 |  129 |    6 |       0.9983 |    0.0003 |
-| robust_no_size/logreg        |        0.9978 |         0.9969 |        0.9960 |      0.8646 |      0.9919 |   0.9303 | 0.0056 |  152 | 1402 |       0.9645 |    0.0211 |
-| robust_no_size/random_forest |        0.9991 |         0.9987 |        0.9984 |      0.5332 |      0.9936 |   0.9576 | 0.0046 |  124 |  852 |       0.9620 |    0.0056 |
-| robust_no_size/lightgbm      |        0.9993 |         0.9992 |        0.9990 |      0.5652 |      0.9936 |   0.9733 | 0.0047 |  127 |  536 |       0.9761 |    0.0058 |
+| robust/logreg                |        0.9998 |         0.9999 |        0.9999 |      0.3648 |      0.9922 |   0.9975 | 0.0058 |  157 |   50 |       0.9966 |    0.0043 |
+| robust/random_forest         |        0.9999 |         0.9999 |        0.9999 |      0.2480 |      0.9929 |   0.9983 | 0.0053 |  144 |   34 |       0.9924 |    0.0007 |
+| robust/lightgbm              |        1.0000 |         1.0000 |        1.0000 |      0.0271 |      0.9928 |   0.9991 | 0.0054 |  145 |   18 |       0.9977 |    0.0009 |
+| robust_no_size/logreg        |        0.9965 |         0.9957 |        0.9943 |      0.9026 |      0.9910 |   0.8848 | 0.0060 |  162 | 2316 |       0.9636 |    0.0270 |
+| robust_no_size/random_forest |        0.9983 |         0.9981 |        0.9977 |      0.6424 |      0.9912 |   0.9435 | 0.0062 |  168 | 1135 |       0.9624 |    0.0103 |
+| robust_no_size/lightgbm      |        0.9985 |         0.9986 |        0.9982 |      0.7364 |      0.9934 |   0.9521 | 0.0047 |  128 |  962 |       0.9699 |    0.0100 |
 | url_host/logreg              |        0.8870 |         0.8798 |        0.8907 |      0.8892 |      0.9835 |   0.5499 | 0.0069 |  186 | 9048 |       0.7052 |    0.0613 |
 | url_host/random_forest       |        0.8868 |         0.8877 |        0.9002 |      0.8350 |      0.9893 |   0.6429 | 0.0052 |  140 | 7179 |       0.7162 |    0.0488 |
 | url_host/lightgbm            |        0.8953 |         0.8990 |        0.9083 |      0.8544 |      0.9906 |   0.6456 | 0.0046 |  123 | 7125 |       0.7051 |    0.0309 |
@@ -27,8 +27,8 @@ Threshold `thr (OOF)` is chosen on out-of-fold predictions of the train part onl
 
 | feature_set   | CV scheme       |   roc_auc |   pr_auc |   recall@fpr=0.001 |   recall@fpr=0.005 |   recall@fpr=0.01 |
 |:--------------|:----------------|----------:|---------:|-------------------:|-------------------:|------------------:|
-| robust        | random_split_cv |    1.0000 |   1.0000 |             0.9989 |             0.9996 |            0.9997 |
-| robust        | group_split_cv  |    1.0000 |   1.0000 |             0.9985 |             0.9995 |            0.9998 |
+| robust        | random_split_cv |    1.0000 |   1.0000 |             0.9977 |             0.9991 |            0.9994 |
+| robust        | group_split_cv  |    1.0000 |   0.9999 |             0.9969 |             0.9987 |            0.9992 |
 | url_host      | random_split_cv |    0.9103 |   0.9181 |             0.5848 |             0.6630 |            0.6890 |
 | url_host      | group_split_cv  |    0.8953 |   0.9042 |             0.5333 |             0.6290 |            0.6553 |
 
@@ -53,31 +53,31 @@ Threshold `thr (OOF)` is chosen on out-of-fold predictions of the train part onl
 
 | feature               |   mean_abs_shap |   corr_value_vs_shap |   share |
 |:----------------------|----------------:|---------------------:|--------:|
-| LineOfCode            |           4.452 |               -0.215 |   0.271 |
-| NoOfSelfRef           |           2.364 |               -0.449 |   0.144 |
-| NoOfExternalRef       |           1.869 |               -0.365 |   0.114 |
-| HasSocialNet          |           1.273 |               -0.991 |   0.078 |
-| NoOfImage             |           0.999 |               -0.340 |   0.061 |
-| DomainTitleMatchScore |           0.817 |               -0.959 |   0.050 |
-| LargestLineLength     |           0.722 |                0.241 |   0.044 |
-| NoOfJS                |           0.622 |               -0.565 |   0.038 |
-| HasDescription        |           0.550 |               -0.947 |   0.034 |
-| HasCopyrightInfo      |           0.450 |               -0.919 |   0.027 |
+| LineOfCode            |           4.498 |               -0.217 |   0.277 |
+| NoOfSelfRef           |           2.285 |               -0.469 |   0.141 |
+| NoOfExternalRef       |           1.933 |               -0.361 |   0.119 |
+| NoOfImage             |           1.189 |               -0.365 |   0.073 |
+| DomainTitleMatchScore |           1.137 |               -0.961 |   0.070 |
+| HasSocialNet          |           1.021 |               -0.986 |   0.063 |
+| LargestLineLength     |           0.748 |                0.259 |   0.046 |
+| NoOfJS                |           0.713 |               -0.580 |   0.044 |
+| HasDescription        |           0.649 |               -0.958 |   0.040 |
+| HasCopyrightInfo      |           0.555 |               -0.951 |   0.034 |
 
 **robust_no_size** (top 10; `corr` > 0 → higher value pushes to phishing)
 
 | feature               |   mean_abs_shap |   corr_value_vs_shap |   share |
 |:----------------------|----------------:|---------------------:|--------:|
-| HasSocialNet          |           3.227 |               -0.990 |   0.253 |
-| HasDescription        |           1.328 |               -0.982 |   0.104 |
-| HasCopyrightInfo      |           1.301 |               -0.957 |   0.102 |
-| DomainTitleMatchScore |           0.903 |               -0.949 |   0.071 |
-| NoOfSubDomain         |           0.669 |               -0.537 |   0.053 |
-| NoOfiFrame            |           0.606 |               -0.773 |   0.048 |
-| DomainLength          |           0.590 |                0.854 |   0.046 |
-| HasTitle              |           0.536 |               -0.971 |   0.042 |
-| TLDLegitimateProb     |           0.516 |               -0.019 |   0.041 |
-| HasHiddenFields       |           0.481 |               -0.955 |   0.038 |
+| HasSocialNet          |           3.201 |               -0.992 |   0.269 |
+| HasCopyrightInfo      |           1.416 |               -0.961 |   0.119 |
+| HasDescription        |           1.296 |               -0.981 |   0.109 |
+| DomainTitleMatchScore |           1.173 |               -0.959 |   0.099 |
+| HasTitle              |           0.609 |               -0.973 |   0.051 |
+| NoOfiFrame            |           0.607 |               -0.770 |   0.051 |
+| TLDLegitimateProb     |           0.593 |                0.028 |   0.050 |
+| HasFavicon            |           0.492 |               -0.961 |   0.041 |
+| HasSubmitButton       |           0.445 |               -0.901 |   0.037 |
+| IsResponsive          |           0.424 |               -0.931 |   0.036 |
 
 **url_host** (top 10; `corr` > 0 → higher value pushes to phishing)
 
@@ -150,52 +150,58 @@ All false negatives by registered domain (top 10): `eildonrealestate.com` (2)
 
 ### `robust` / LightGBM
 
-- False positives (legit blocked): **129**
-- False negatives (phishing missed): **6**
+- False positives (legit blocked): **145**
+- False negatives (phishing missed): **18**
 
 **Most confident false positives** (top SHAP reasons; `+` → phishing, `−` → legitimate)
 
-| URL                                |   score | top_reasons                                                                                                           |
-|:-----------------------------------|--------:|:----------------------------------------------------------------------------------------------------------------------|
-| https://www.ilcik.cz               |   0.996 | NoOfSelfRef=0.0 (+4.98); NoOfExternalRef=9.0 (-2.35); NoOfImage=0.0 (+2.16); DomainTitleMatchScore=0.0 (+1.86)        |
-| https://www.scorecardresearch.com  |   0.994 | NoOfSelfRef=0.0 (+4.40); NoOfExternalRef=4.0 (+2.10); LineOfCode=354.0 (-1.88); DomainTitleMatchScore=0.0 (+1.84)     |
-| https://www.dolomitiparco.com      |   0.986 | NoOfExternalRef=1.0 (+3.44); NoOfSelfRef=0.0 (+3.42); DomainTitleMatchScore=84.6154 (-2.00); HasSocialNet=0.0 (+1.24) |
-| https://www.ubu.com                |   0.929 | NoOfSelfRef=0.0 (+3.58); DomainTitleMatchScore=100.0 (-2.23); NoOfExternalRef=2.0 (+2.10); HasSocialNet=0.0 (+1.35)   |
-| https://www.sidneyolcott.com       |   0.896 | LineOfCode=348.0 (-2.53); NoOfExternalRef=2.0 (+2.50); NoOfSelfRef=1.0 (+1.95); DomainTitleMatchScore=0.0 (+1.81)     |
-| https://www.scadathletics.com      |   0.876 | LineOfCode=105.0 (+3.68); NoOfExternalRef=3.0 (+2.23); NoOfSelfRef=1.0 (+1.65); DomainTitleMatchScore=100.0 (-1.65)   |
-| https://www.bulkurlopener.com      |   0.772 | NoOfSelfRef=0.0 (+3.70); LineOfCode=128.0 (+2.73); DomainTitleMatchScore=100.0 (-1.93); NoOfExternalRef=5.0 (-1.86)   |
-| https://www.mayorsforpeace.org     |   0.750 | NoOfSelfRef=0.0 (+4.11); NoOfExternalRef=1.0 (+2.73); LineOfCode=396.0 (-2.70); HasCopyrightInfo=1.0 (-1.91)          |
-| https://www.mavininternational.com |   0.685 | NoOfSelfRef=0.0 (+3.89); LineOfCode=354.0 (-3.03); NoOfExternalRef=1.0 (+2.77); DomainTitleMatchScore=100.0 (-2.12)   |
-| https://www.sizes.com              |   0.476 | NoOfSelfRef=0.0 (+2.91); NoOfExternalRef=1.0 (+2.62); DomainTitleMatchScore=100.0 (-2.16); HasDescription=1.0 (-1.83) |
-| https://www.tjg.joeysit.com        |   0.447 | NoOfSelfRef=0.0 (+4.05); NoOfExternalRef=51.0 (-2.91); DomainTitleMatchScore=0.0 (+1.83); HasSocialNet=0.0 (+1.63)    |
-| https://www.forum.selur.net        |   0.393 | NoOfSelfRef=0.0 (+4.96); LineOfCode=461.0 (-3.17); NoOfExternalRef=23.0 (-2.74); DomainTitleMatchScore=0.0 (+2.20)    |
+| URL                               |   score | top_reasons                                                                                                                  |
+|:----------------------------------|--------:|:-----------------------------------------------------------------------------------------------------------------------------|
+| https://www.ilcik.cz              |   1.000 | NoOfSelfRef=0.0 (+5.09); NoOfImage=0.0 (+2.42); NoOfExternalRef=9.0 (-2.41); DomainTitleMatchScore=0.0 (+2.17)               |
+| https://www.scorecardresearch.com |   0.996 | NoOfSelfRef=0.0 (+4.39); DomainTitleMatchScore=0.0 (+2.70); LineOfCode=354.0 (-2.24); NoOfExternalRef=4.0 (+1.56)            |
+| https://www.ubu.com               |   0.983 | NoOfSelfRef=0.0 (+3.85); DomainTitleMatchScore=100.0 (-2.48); NoOfExternalRef=2.0 (+1.96); HasSocialNet=0.0 (+1.21)          |
+| https://www.bitcards.com.ng       |   0.962 | NoOfSelfRef=0.0 (+5.23); DomainTitleMatchScore=0.0 (+2.20); LineOfCode=396.0 (-2.08); NoOfExternalRef=6.0 (-1.93)            |
+| https://www.forum.selur.net       |   0.958 | NoOfSelfRef=0.0 (+5.47); DomainTitleMatchScore=0.0 (+2.97); LineOfCode=461.0 (-2.68); NoOfExternalRef=23.0 (-2.61)           |
+| https://www.dolomitiparco.com     |   0.956 | NoOfSelfRef=0.0 (+3.58); NoOfExternalRef=1.0 (+3.20); DomainTitleMatchScore=84.6154 (-2.29); LargestLineLength=896.0 (-1.35) |
+| https://www.tjg.joeysit.com       |   0.941 | NoOfSelfRef=0.0 (+4.52); NoOfExternalRef=51.0 (-3.12); DomainTitleMatchScore=0.0 (+2.71); HasSocialNet=0.0 (+1.86)           |
+| https://www.deq.mt.gov            |   0.935 | NoOfSelfRef=0.0 (+5.03); NoOfExternalRef=17.0 (-2.87); DomainTitleMatchScore=0.0 (+2.67); LineOfCode=407.0 (-2.17)           |
+| https://www.sidneyolcott.com      |   0.929 | LineOfCode=348.0 (-2.85); DomainTitleMatchScore=0.0 (+2.22); NoOfExternalRef=2.0 (+2.21); NoOfSelfRef=1.0 (+2.04)            |
+| https://www.barcoderesource.com   |   0.925 | LineOfCode=801.0 (-4.35); NoOfExternalRef=0.0 (+4.00); NoOfSelfRef=2.0 (+2.32); DomainTitleMatchScore=0.0 (+2.23)            |
+| https://www.lawsoc.co.za          |   0.909 | NoOfSelfRef=0.0 (+3.63); HasDescription=1.0 (-2.47); DomainTitleMatchScore=0.0 (+1.99); NoOfExternalRef=2.0 (+1.90)          |
+| https://www.mayorsforpeace.org    |   0.877 | NoOfSelfRef=0.0 (+4.37); LineOfCode=396.0 (-2.91); NoOfExternalRef=1.0 (+2.43); DomainTitleMatchScore=0.0 (+2.23)            |
 
-All false positives by registered domain (top 10): `ilcik.cz` (1), `scorecardresearch.com` (1), `dolomitiparco.com` (1), `ubu.com` (1), `sidneyolcott.com` (1), `scadathletics.com` (1), `bulkurlopener.com` (1), `mayorsforpeace.org` (1), `mavininternational.com` (1), `sizes.com` (1)
+All false positives by registered domain (top 10): `mt.gov` (2), `ilcik.cz` (1), `scorecardresearch.com` (1), `ubu.com` (1), `bitcards.com.ng` (1), `selur.net` (1), `dolomitiparco.com` (1), `joeysit.com` (1), `sidneyolcott.com` (1), `barcoderesource.com` (1)
 
 **Most confident false negatives** (top SHAP reasons; `+` → phishing, `−` → legitimate)
 
-| URL                           |   score | top_reasons                                                                                                                 |
-|:------------------------------|--------:|:----------------------------------------------------------------------------------------------------------------------------|
-| http://www.studio2321.com     |   0.000 | LineOfCode=494.0 (-3.49); NoOfSelfRef=23.0 (-1.90); NoOfExternalRef=27.0 (-1.77); DomainTitleMatchScore=100.0 (-1.55)       |
-| http://www.yuanzhitang.com    |   0.000 | NoOfExternalRef=8.0 (-1.53); DomainTitleMatchScore=100.0 (-1.51); LargestLineLength=284.0 (-1.38); HasSocialNet=0.0 (+1.18) |
-| http://www.cenovia.com        |   0.001 | NoOfSelfRef=0.0 (+3.51); NoOfExternalRef=20.0 (-2.87); DomainTitleMatchScore=100.0 (-2.19); LargestLineLength=776.0 (-1.57) |
-| http://www.microsoften.com    |   0.002 | LineOfCode=108.0 (+3.26); NoOfSelfRef=7.0 (-2.62); DomainTitleMatchScore=100.0 (-1.62); LargestLineLength=577.0 (-1.38)     |
-| http://www.cardsdoneright.com |   0.003 | LineOfCode=530.0 (-4.18); NoOfSelfRef=0.0 (+3.67); NoOfExternalRef=35.0 (-2.54); DomainTitleMatchScore=100.0 (-1.97)        |
-| http://www.demo008.space      |   0.003 | NoOfSelfRef=19.0 (-3.29); HasSocialNet=1.0 (-1.73); DomainTitleMatchScore=100.0 (-1.55); LineOfCode=135.0 (+1.55)           |
+| URL                                                                                                                                                                                                                                                                                                                      |   score | top_reasons                                                                                                                |
+|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------:|:---------------------------------------------------------------------------------------------------------------------------|
+| http://www.studio2321.com                                                                                                                                                                                                                                                                                                |   0.000 | LineOfCode=494.0 (-3.90); DomainTitleMatchScore=100.0 (-1.80); NoOfExternalRef=27.0 (-1.77); HasSocialNet=0.0 (+1.40)      |
+| https://oficial-site-ofertas.myshopify.com/products/pneu-aptany-aro-17-ra301-215-45r17-91w-xl?currency=brl&amp;variant=44757567471923&amp;utm_medium=cpc&amp;utm_source=google&amp;utm_campaign=google%20shopping&amp;gclid=cj0kcqjwizqhbhcjarisachheh9tmd4dhkh4pg2zskoonmdvb9edu_xzmrsot7f8qrbms2wlrsdnpp4aagxkealw_wcb |   0.000 | LineOfCode=2515.0 (-5.37); DomainTitleMatchScore=0.0 (+1.63); NoOfExternalRef=31.0 (-1.48); HasPasswordField=1.0 (+1.13)   |
+| https://orangeswebsite-d411.uscreen.io/?_ga=2.83097296.77379447.1681783393-2101065233.1680690443                                                                                                                                                                                                                         |   0.000 | LineOfCode=699.0 (-3.76); NoOfExternalRef=12.0 (-2.04); DomainTitleMatchScore=0.0 (+1.73); HasSocialNet=0.0 (+1.40)        |
+| https://benedict-koeln.de/hu/posthu/                                                                                                                                                                                                                                                                                     |   0.000 | LineOfCode=303.0 (-2.25); NoOfExternalRef=12.0 (-2.23); DomainTitleMatchScore=0.0 (+1.76); HasSocialNet=1.0 (-1.41)        |
+| http://constellationbrandstx.com                                                                                                                                                                                                                                                                                         |   0.000 | NoOfSelfRef=49.0 (-2.62); LineOfCode=290.0 (-1.98); NoOfExternalRef=51.0 (-1.93); DomainTitleMatchScore=90.4762 (-1.66)    |
+| https://wsend.co/966570900570?fbclid=paaaz_zslb8k52j5cd2gmhpur_eixc3muicdvyunxunat4vq-wmshkakonsfo                                                                                                                                                                                                                       |   0.001 | LineOfCode=455.0 (-3.57); NoOfExternalRef=11.0 (-2.24); DomainTitleMatchScore=0.0 (+1.83); LargestLineLength=645.0 (-1.63) |
+| https://devinopolitist.ro/wp-content/plugins/jetpack/sal/jc/system.php?zonealldom=ywfhyublegftcgxllmpw                                                                                                                                                                                                                   |   0.001 | LineOfCode=512.0 (-2.99); NoOfSelfRef=38.0 (-1.69); NoOfExternalRef=40.0 (-1.66); LargestLineLength=9721.0 (+1.62)         |
+| http://www.consumeralternatives.org                                                                                                                                                                                                                                                                                      |   0.002 | NoOfSelfRef=0.0 (+3.84); NoOfExternalRef=20.0 (-2.34); DomainTitleMatchScore=100.0 (-2.33); TLDLegitimateProb=0.08 (-1.75) |
+| https://ashleymadison10.com/                                                                                                                                                                                                                                                                                             |   0.002 | NoOfSelfRef=0.0 (+2.92); DomainTitleMatchScore=100.0 (-2.45); LineOfCode=118.0 (+2.07); NoOfImage=10.0 (-1.92)             |
+| http://www.cardsdoneright.com                                                                                                                                                                                                                                                                                            |   0.005 | NoOfSelfRef=0.0 (+4.13); LineOfCode=530.0 (-4.00); NoOfExternalRef=35.0 (-2.59); DomainTitleMatchScore=100.0 (-2.52)       |
+| http://www.demo008.space                                                                                                                                                                                                                                                                                                 |   0.006 | NoOfSelfRef=19.0 (-2.71); DomainTitleMatchScore=100.0 (-1.76); TLDLegitimateProb=0.0003 (+1.64); HasSocialNet=1.0 (-1.47)  |
+| http://www.yuanzhitang.com                                                                                                                                                                                                                                                                                               |   0.007 | DomainTitleMatchScore=100.0 (-1.65); LineOfCode=152.0 (+1.43); NoOfExternalRef=8.0 (-1.25); HasCopyrightInfo=1.0 (-1.16)   |
 
-All false negatives by registered domain (top 10): `studio2321.com` (1), `yuanzhitang.com` (1), `cenovia.com` (1), `microsoften.com` (1), `cardsdoneright.com` (1), `demo008.space` (1)
+All false negatives by registered domain (top 10): `studio2321.com` (1), `myshopify.com` (1), `uscreen.io` (1), `benedict-koeln.de` (1), `constellationbrandstx.com` (1), `wsend.co` (1), `devinopolitist.ro` (1), `consumeralternatives.org` (1), `ashleymadison10.com` (1), `cardsdoneright.com` (1)
 
 **Miss rate (FNR) by TLD, TLDs with ≥200 phishing test rows**
 
 | TLD   |   fnr |     size |
 |:------|------:|---------:|
-| com   | 0.001 | 7246.000 |
-| cf    | 0.000 |  246.000 |
+| org   | 0.003 |  324.000 |
+| io    | 0.002 |  456.000 |
+| com   | 0.002 | 7246.000 |
 | co    | 0.000 | 3818.000 |
+| cf    | 0.000 |  246.000 |
 | ga    | 0.000 |  216.000 |
-| io    | 0.000 |  456.000 |
 | net   | 0.000 |  574.000 |
-| org   | 0.000 |  324.000 |
 | ru    | 0.000 | 1859.000 |
 | shop  | 0.000 |  210.000 |
 | top   | 0.000 |  392.000 |
@@ -204,73 +210,73 @@ All false negatives by registered domain (top 10): `studio2321.com` (1), `yuanzh
 
 | TLD   |    fpr |       size |
 |:------|-------:|-----------:|
-| it    | 0.0089 |   336.0000 |
-| net   | 0.0064 |   781.0000 |
+| gov   | 0.0076 |   264.0000 |
+| edu   | 0.0065 |   306.0000 |
 | nl    | 0.0063 |   315.0000 |
-| com   | 0.0049 | 13721.0000 |
-| gov   | 0.0038 |   264.0000 |
-| ca    | 0.0038 |   265.0000 |
-| uk    | 0.0033 |  1207.0000 |
-| edu   | 0.0033 |   306.0000 |
+| net   | 0.0051 |   781.0000 |
+| jp    | 0.0049 |   405.0000 |
+| com   | 0.0048 | 13721.0000 |
+| uk    | 0.0041 |  1207.0000 |
 | org   | 0.0030 |  3320.0000 |
-| de    | 0.0029 |   682.0000 |
+| it    | 0.0030 |   336.0000 |
+| au    | 0.0022 |   449.0000 |
 
 ### `robust_no_size` / LightGBM
 
-- False positives (legit blocked): **127**
-- False negatives (phishing missed): **536**
+- False positives (legit blocked): **128**
+- False negatives (phishing missed): **962**
 
 **Most confident false positives** (top SHAP reasons; `+` → phishing, `−` → legitimate)
 
-| URL                                |   score | top_reasons                                                                                                             |
-|:-----------------------------------|--------:|:------------------------------------------------------------------------------------------------------------------------|
-| https://www.weather.in.ua          |   0.999 | HasSocialNet=0.0 (+3.98); HasCopyrightInfo=0.0 (+1.64); HasDescription=0.0 (+1.15); IsResponsive=0.0 (+0.82)            |
-| https://www.owenpalletteternal.com |   0.993 | HasSocialNet=0.0 (+3.93); HasCopyrightInfo=0.0 (+1.48); DomainTitleMatchScore=100.0 (-1.35); HasDescription=0.0 (+1.18) |
-| https://www.recorddept.com         |   0.990 | HasSocialNet=0.0 (+3.90); HasCopyrightInfo=0.0 (+1.42); Robots=1.0 (-1.04); DomainTitleMatchScore=0.0 (+0.99)           |
-| https://www.podcomplex.com         |   0.989 | HasSocialNet=0.0 (+4.06); HasDescription=1.0 (-2.70); HasCopyrightInfo=0.0 (+1.38); DomainTitleMatchScore=0.0 (+1.04)   |
-| https://www.dolomitiparco.com      |   0.988 | HasSocialNet=0.0 (+3.87); HasCopyrightInfo=0.0 (+1.44); HasDescription=0.0 (+1.04); IsResponsive=1.0 (-0.83)            |
-| https://www.sidneyolcott.com       |   0.986 | HasSocialNet=0.0 (+3.90); NoOfiFrame=2.0 (-1.59); HasCopyrightInfo=0.0 (+1.32); HasDescription=0.0 (+1.08)              |
-| https://www.jdpecon.com            |   0.985 | HasSocialNet=0.0 (+3.83); HasSubmitButton=1.0 (-1.47); DomainTitleMatchScore=0.0 (+1.27); HasCopyrightInfo=0.0 (+1.15)  |
-| https://www.anatomy.tv             |   0.984 | HasSocialNet=0.0 (+3.75); NoOfiFrame=2.0 (-1.51); HasCopyrightInfo=0.0 (+1.38); HasDescription=0.0 (+1.15)              |
-| https://www.math.uni-luebeck.de    |   0.984 | HasSocialNet=0.0 (+3.80); HasCopyrightInfo=0.0 (+1.46); Crypto=1.0 (-1.34); HasDescription=0.0 (+0.97)                  |
-| https://www.paulandriesse.nl       |   0.982 | HasSocialNet=0.0 (+3.59); HasCopyrightInfo=0.0 (+1.41); TLDLegitimateProb=0.0082 (-1.20); HasDescription=0.0 (+1.12)    |
-| https://www.briansibley.com        |   0.981 | HasSocialNet=0.0 (+4.05); HasCopyrightInfo=0.0 (+1.46); HasDescription=0.0 (+1.20); DomainTitleMatchScore=100.0 (-1.19) |
-| https://www.mawges.com             |   0.976 | HasSocialNet=0.0 (+3.99); HasCopyrightInfo=0.0 (+1.30); DomainTitleMatchScore=100.0 (-1.28); HasDescription=0.0 (+1.07) |
+| URL                             |   score | top_reasons                                                                                                             |
+|:--------------------------------|--------:|:------------------------------------------------------------------------------------------------------------------------|
+| https://www.weather.in.ua       |   0.999 | HasSocialNet=0.0 (+3.82); HasCopyrightInfo=0.0 (+1.66); HasDescription=0.0 (+1.07); DomainTitleMatchScore=0.0 (+0.80)   |
+| https://www.sidneyolcott.com    |   0.996 | HasSocialNet=0.0 (+3.67); NoOfiFrame=2.0 (-1.64); HasCopyrightInfo=0.0 (+1.34); DomainTitleMatchScore=0.0 (+1.34)       |
+| https://www.recorddept.com      |   0.996 | HasSocialNet=0.0 (+3.67); HasCopyrightInfo=0.0 (+1.34); DomainTitleMatchScore=0.0 (+1.26); Robots=1.0 (-1.14)           |
+| https://www.icongenetics.com    |   0.995 | HasSocialNet=0.0 (+3.53); DomainTitleMatchScore=0.0 (+1.34); HasCopyrightInfo=0.0 (+1.28); HasFavicon=1.0 (-1.21)       |
+| https://www.linux.thai.net      |   0.995 | HasSocialNet=0.0 (+3.56); DomainTitleMatchScore=0.0 (+1.67); HasCopyrightInfo=0.0 (+1.10); HasDescription=0.0 (+0.93)   |
+| https://www.paulandriesse.nl    |   0.993 | HasSocialNet=0.0 (+3.60); HasCopyrightInfo=0.0 (+1.52); TLDLegitimateProb=0.0082 (-1.20); HasDescription=0.0 (+1.09)    |
+| https://www.podcomplex.com      |   0.991 | HasSocialNet=0.0 (+3.49); HasDescription=1.0 (-2.83); HasCopyrightInfo=0.0 (+1.39); DomainTitleMatchScore=0.0 (+1.33)   |
+| https://www.math.uni-luebeck.de |   0.988 | HasSocialNet=0.0 (+3.70); HasCopyrightInfo=0.0 (+1.52); Crypto=1.0 (-1.44); HasDescription=0.0 (+0.93)                  |
+| https://www.dolomitiparco.com   |   0.987 | HasSocialNet=0.0 (+3.77); HasCopyrightInfo=0.0 (+1.53); DomainTitleMatchScore=84.6154 (-1.32); IsResponsive=1.0 (-0.93) |
+| https://www.emcmillanscott.com  |   0.987 | HasSocialNet=0.0 (+3.52); HasSubmitButton=1.0 (-1.73); DomainTitleMatchScore=0.0 (+1.42); HasCopyrightInfo=0.0 (+1.13)  |
+| https://www.jdpecon.com         |   0.987 | HasSocialNet=0.0 (+3.52); HasSubmitButton=1.0 (-1.73); DomainTitleMatchScore=0.0 (+1.42); HasCopyrightInfo=0.0 (+1.13)  |
+| https://www.rubedo.psc.br       |   0.987 | HasSocialNet=0.0 (+3.63); HasCopyrightInfo=0.0 (+1.31); HasDescription=0.0 (+1.08); IsResponsive=1.0 (-1.03)            |
 
-All false positives by registered domain (top 10): `uk.com` (2), `in.ua` (1), `owenpalletteternal.com` (1), `recorddept.com` (1), `podcomplex.com` (1), `dolomitiparco.com` (1), `sidneyolcott.com` (1), `jdpecon.com` (1), `anatomy.tv` (1), `uni-luebeck.de` (1)
+All false positives by registered domain (top 10): `uk.com` (2), `in.ua` (1), `sidneyolcott.com` (1), `recorddept.com` (1), `icongenetics.com` (1), `thai.net` (1), `paulandriesse.nl` (1), `podcomplex.com` (1), `uni-luebeck.de` (1), `dolomitiparco.com` (1)
 
 **Most confident false negatives** (top SHAP reasons; `+` → phishing, `−` → legitimate)
 
-| URL                                        |   score | top_reasons                                                                                                             |
-|:-------------------------------------------|--------:|:------------------------------------------------------------------------------------------------------------------------|
-| https://fiicohsaabanknet.ficohsa9.repl.co/ |   0.000 | HasSocialNet=1.0 (-3.11); HasDescription=1.0 (-1.57); DomainLength=33.0 (+1.38); HasCopyrightInfo=1.0 (-1.08)           |
-| http://www.kkarakas.com                    |   0.000 | HasSocialNet=0.0 (+2.72); HasDescription=1.0 (-1.86); HasCopyrightInfo=1.0 (-1.54); DomainTitleMatchScore=100.0 (-1.49) |
-| http://www.armandonieto.com                |   0.001 | HasSocialNet=1.0 (-3.82); HasDescription=1.0 (-1.79); HasSubmitButton=1.0 (-1.20); DomainTitleMatchScore=100.0 (-0.87)  |
-| http://www.sososo168.com                   |   0.001 | HasSocialNet=0.0 (+2.77); HasCopyrightInfo=1.0 (-2.13); HasDescription=1.0 (-1.65); DomainTitleMatchScore=100.0 (-1.20) |
-| http://www.winjitapps.com                  |   0.001 | HasSocialNet=1.0 (-3.32); HasCopyrightInfo=1.0 (-1.75); HasDescription=0.0 (+1.37); DomainTitleMatchScore=100.0 (-0.93) |
-| http://www.jiazheng369.com                 |   0.001 | HasSocialNet=0.0 (+2.88); HasCopyrightInfo=1.0 (-2.13); HasDescription=1.0 (-1.62); DomainTitleMatchScore=100.0 (-1.23) |
-| https://gshshdjjsmail.godaddysites.com/    |   0.001 | HasSocialNet=1.0 (-3.74); HasDescription=1.0 (-1.59); HasCopyrightInfo=1.0 (-1.48); DomainTitleMatchScore=0.0 (+1.17)   |
-| http://www.barbaros.com                    |   0.001 | HasSocialNet=1.0 (-3.32); HasCopyrightInfo=1.0 (-1.66); HasDescription=0.0 (+1.39); DomainTitleMatchScore=100.0 (-0.89) |
-| http://www.dxfz.42mf.cn                    |   0.002 | HasSocialNet=0.0 (+3.07); HasDescription=1.0 (-2.41); NoOfiFrame=3.0 (-1.64); NoOfSubDomain=2.0 (-1.30)                 |
-| http://www.aquarell.spb.ru                 |   0.002 | HasSocialNet=1.0 (-3.14); HasDescription=0.0 (+1.55); HasCopyrightInfo=1.0 (-1.49); HasHiddenFields=1.0 (-0.73)         |
-| http://www.onechere.com                    |   0.003 | HasSocialNet=1.0 (-3.61); HasDescription=1.0 (-1.46); HasCopyrightInfo=0.0 (+1.41); DomainTitleMatchScore=100.0 (-0.89) |
-| http://www.consumeralternatives.org        |   0.003 | HasCopyrightInfo=1.0 (-3.09); HasSocialNet=0.0 (+2.60); TLDLegitimateProb=0.08 (-2.38); HasFavicon=1.0 (-1.60)          |
+| URL                                                                                                                                                                                                                                                                                                                      |   score | top_reasons                                                                                                               |
+|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------:|:--------------------------------------------------------------------------------------------------------------------------|
+| https://oficial-site-ofertas.myshopify.com/products/pneu-aptany-aro-17-ra301-215-45r17-91w-xl?currency=brl&amp;variant=44757567471923&amp;utm_medium=cpc&amp;utm_source=google&amp;utm_campaign=google%20shopping&amp;gclid=cj0kcqjwizqhbhcjarisachheh9tmd4dhkh4pg2zskoonmdvb9edu_xzmrsot7f8qrbms2wlrsdnpp4aagxkealw_wcb |   0.001 | NoOfiFrame=19.0 (-3.40); HasSocialNet=1.0 (-2.79); DomainTitleMatchScore=0.0 (+2.06); HasDescription=1.0 (-1.46)          |
+| http://www.sailcoalition.org                                                                                                                                                                                                                                                                                             |   0.001 | HasSocialNet=1.0 (-3.39); HasCopyrightInfo=1.0 (-2.22); TLDLegitimateProb=0.08 (-1.75); HasDescription=0.0 (+1.22)        |
+| http://www.armandonieto.com                                                                                                                                                                                                                                                                                              |   0.001 | HasSocialNet=1.0 (-3.68); HasDescription=1.0 (-1.74); HasSubmitButton=1.0 (-1.36); DomainTitleMatchScore=100.0 (-1.21)    |
+| http://www.kkarakas.com                                                                                                                                                                                                                                                                                                  |   0.002 | HasSocialNet=0.0 (+2.49); HasCopyrightInfo=1.0 (-1.87); NoOfPopup=1.0 (-1.84); HasDescription=1.0 (-1.84)                 |
+| https://devinopolitist.ro/wp-content/plugins/jetpack/sal/jc/system.php?zonealldom=ywfhyublegftcgxllmpw                                                                                                                                                                                                                   |   0.002 | HasSocialNet=1.0 (-3.33); HasCopyrightInfo=1.0 (-1.44); DomainTitleMatchScore=0.0 (+1.36); HasDescription=0.0 (+1.26)     |
+| https://fiicohsaabanknet.ficohsa9.repl.co/                                                                                                                                                                                                                                                                               |   0.002 | HasSocialNet=1.0 (-3.09); HasDescription=1.0 (-1.62); DomainTitleMatchScore=0.0 (+1.45); HasCopyrightInfo=1.0 (-1.00)     |
+| http://www.sososo168.com                                                                                                                                                                                                                                                                                                 |   0.002 | HasSocialNet=0.0 (+2.81); HasCopyrightInfo=1.0 (-2.14); HasDescription=1.0 (-1.63); DomainTitleMatchScore=100.0 (-1.57)   |
+| http://www.jiazheng369.com                                                                                                                                                                                                                                                                                               |   0.002 | HasSocialNet=0.0 (+2.81); HasCopyrightInfo=1.0 (-2.14); HasDescription=1.0 (-1.63); DomainTitleMatchScore=100.0 (-1.57)   |
+| https://orabote.name/                                                                                                                                                                                                                                                                                                    |   0.003 | HasSocialNet=0.0 (+2.45); HasCopyrightInfo=1.0 (-2.31); HasDescription=1.0 (-1.83); DomainTitleMatchScore=100.0 (-1.68)   |
+| http://www.hoerbird.net                                                                                                                                                                                                                                                                                                  |   0.003 | HasSocialNet=0.0 (+2.93); HasDescription=1.0 (-2.61); DomainTitleMatchScore=100.0 (-1.81); NoOfiFrame=2.0 (-1.41)         |
+| http://www.bjchjlb.com                                                                                                                                                                                                                                                                                                   |   0.004 | HasSocialNet=0.0 (+2.85); HasCopyrightInfo=1.0 (-2.17); HasDescription=1.0 (-1.77); DomainTitleMatchScore=100.0 (-1.59)   |
+| http://opensea.232-help.org/account/offer/                                                                                                                                                                                                                                                                               |   0.004 | HasSocialNet=1.0 (-3.26); TLDLegitimateProb=0.08 (-1.78); HasCopyrightInfo=1.0 (-1.46); DomainTitleMatchScore=0.0 (+1.37) |
 
-All false negatives by registered domain (top 10): `godaddysites.com` (125), `boxmode.io` (96), `regruhosting.ru` (35), `tw1.ru` (15), `crypto-webminer.com` (15), `repl.co` (11), `flowcode.com` (6), `bero-webspace.de` (4), `vpsmalaysia.com.my` (3), `virkunarze.cf` (3)
+All false negatives by registered domain (top 10): `godaddysites.com` (171), `boxmode.io` (129), `regruhosting.ru` (83), `v.ht` (34), `repl.co` (17), `crypto-webminer.com` (16), `ehuaya.net` (12), `tw1.ru` (11), `flowcode.com` (6), `drivesafeamerica.us` (4)
 
 **Miss rate (FNR) by TLD, TLDs with ≥200 phishing test rows**
 
 | TLD   |   fnr |     size |
 |:------|------:|---------:|
-| io    | 0.213 |  456.000 |
-| com   | 0.037 | 7246.000 |
-| net   | 0.033 |  574.000 |
-| ru    | 0.031 | 1859.000 |
-| org   | 0.025 |  324.000 |
-| cf    | 0.012 |  246.000 |
-| co    | 0.003 | 3818.000 |
-| top   | 0.003 |  392.000 |
-| ga    | 0.000 |  216.000 |
+| io    | 0.287 |  456.000 |
+| net   | 0.073 |  574.000 |
+| org   | 0.065 |  324.000 |
+| com   | 0.060 | 7246.000 |
+| ru    | 0.058 | 1859.000 |
+| co    | 0.005 | 3818.000 |
+| ga    | 0.005 |  216.000 |
+| xyz   | 0.004 |  282.000 |
+| cf    | 0.000 |  246.000 |
 | shop  | 0.000 |  210.000 |
 
 **FPR by TLD, TLDs with ≥200 legitimate test rows**
@@ -278,15 +284,15 @@ All false negatives by registered domain (top 10): `godaddysites.com` (125), `bo
 | TLD   |    fpr |       size |
 |:------|-------:|-----------:|
 | br    | 0.0178 |   225.0000 |
-| net   | 0.0090 |   781.0000 |
-| nl    | 0.0063 |   315.0000 |
+| net   | 0.0102 |   781.0000 |
 | de    | 0.0059 |   682.0000 |
-| com   | 0.0045 | 13721.0000 |
-| fr    | 0.0040 |   249.0000 |
-| org   | 0.0033 |  3320.0000 |
-| edu   | 0.0033 |   306.0000 |
+| com   | 0.0049 | 13721.0000 |
+| nl    | 0.0032 |   315.0000 |
+| org   | 0.0027 |  3320.0000 |
+| au    | 0.0022 |   449.0000 |
 | uk    | 0.0008 |  1207.0000 |
-| au    | 0.0000 |   449.0000 |
+| edu   | 0.0000 |   306.0000 |
+| ca    | 0.0000 |   265.0000 |
 
 ### `url_host` / LightGBM
 

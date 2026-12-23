@@ -63,6 +63,13 @@ SHORTCUT_FEATURES = [
     "URLSimilarityIndex", "IsHTTPS", "URLLength", "NoOfLettersInURL", "LetterRatioInURL",
     "NoOfDegitsInURL", "DegitRatioInURL", "NoOfOtherSpecialCharsInURL",
     "SpacialCharRatioInURL", "CharContinuationRate", "URLCharProb", "URLTitleMatchScore",
+    # "www." artifact: the authors count "www" as a sub-domain and include it in the domain
+    # length. Every legitimate URL has it, so NoOfSubDomain == 0 occurs only in phishing.
+    "NoOfSubDomain", "DomainLength",
+    # "no path" artifact: legitimate URLs never have a path/query, so these are always 0
+    # for them and any non-zero value means phishing.
+    "NoOfEqualsInURL", "NoOfQMarkInURL", "NoOfAmpersandInURL",
+    "HasObfuscation", "NoOfObfuscatedChar", "ObfuscationRatio",
 ]
 
 # Content-volume features: very strong here (single-feature AUC 0.96-0.99) because

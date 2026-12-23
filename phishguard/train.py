@@ -134,14 +134,14 @@ def run(fast: bool = False, feature_sets=("full", "robust", "robust_no_size", "u
         }
 
     # ---- persist
-    (C.MODELS_DIR / "metadata.json").write_text(json.dumps(meta, indent=2))
+    (C.MODELS_DIR / "metadata.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     demo = test_df.groupby(C.TARGET).sample(n=100, random_state=0)
     demo.drop(columns=["Title"]).to_csv(C.MODELS_DIR / "demo_samples.csv", index=False)
     results["total_seconds"] = round(time.time() - t0, 1)
-    (C.REPORTS_DIR / "metrics.json").write_text(json.dumps(results, indent=2, default=float))
+    (C.REPORTS_DIR / "metrics.json").write_text(json.dumps(results, indent=2, default=float), encoding="utf-8")
     _plot_curves(curves, cfg.target_fpr)
     _plot_importance(importances)
-    (C.REPORTS_DIR / "results.md").write_text(render_results(results, importances, errors_md))
+    (C.REPORTS_DIR / "results.md").write_text(render_results(results, importances, errors_md), encoding="utf-8")
     log.info("done in %.0fs -> reports/results.md", time.time() - t0)
     return results
 
